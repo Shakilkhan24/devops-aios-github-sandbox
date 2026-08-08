@@ -1,0 +1,25 @@
+name: DEVOPS_AIOS GitHub Acceptance
+
+on:
+  push:
+    branches:
+      - main
+      - acceptance/github-lifecycle
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  marker-check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify acceptance marker
+        shell: bash
+        run: grep -Fqx "DEVOPS_AIOS_GITHUB_ACCEPTANCE=PASS" acceptance.txt
